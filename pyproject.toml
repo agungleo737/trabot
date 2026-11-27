@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tradebot-paper-foundation"
+version = "0.1.0"
+description = "Foundation for a Claude API trading application; live data and model integrations pending"
+requires-python = ">=3.13"
+dependencies = ["pydantic==2.14.4", "PyYAML==6.0.4", "pyarrow==26.0.1"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+tradebot = "tradebot.cli:main"
+tradebot-web = "tradebot.web.__main__:main"
+
+[tool.setuptools.package-data]
+"tradebot.web" = ["assets/*"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--strict-config --strict-markers"
+filterwarnings = ["error"]

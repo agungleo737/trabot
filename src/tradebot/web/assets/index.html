@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Tradebot — Analisis pasar</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script defer src="/assets/chart.js"></script>
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Lewati navigasi</a>
+<svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M7 13l4-4 4 3 5-7"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6M8 17l-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-1 1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 12-1l2 3M4 15l2 3a7 7 0 0 0 12-1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+  <symbol id="i-candle" viewBox="0 0 24 24"><path d="M7 3v4m0 10v4M17 2v7m0 7v6"/><rect x="4" y="7" width="6" height="10" rx="1"/><rect x="14" y="9" width="6" height="7" rx="1"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<aside class="sidebar" aria-label="Navigasi utama">
+  <a class="brand" href="#ringkasan" aria-label="Tradebot, ringkasan"><span class="brand-mark"><svg class="icon"><use href="#i-chart"/></svg></span><span>tradebot<span class="brand-period">.</span></span></a>
+  <div class="workspace-label">WORKSPACE</div>
+  <nav class="navigation">
+    <a class="nav-link active" href="#ringkasan" aria-current="page"><svg class="icon"><use href="#i-grid"/></svg>Ringkasan</a>
+    <a class="nav-link" href="#pasar"><svg class="icon"><use href="#i-chart"/></svg>Pasar</a>
+    <a class="nav-link" href="#analisis"><svg class="icon"><use href="#i-note"/></svg>Analisis</a>
+    <a class="nav-link" href="#koneksi"><svg class="icon"><use href="#i-link"/></svg>Koneksi</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="safe-note"><svg class="icon"><use href="#i-shield"/></svg><div><strong>Hanya analisis</strong><p>Tidak ada order yang dikirim.</p></div></div>
+    <div class="sidebar-version">v0.1 <span>·</span> Aplikasi lokal</div>
+  </div>
+</aside>
+<div class="app-shell">
+  <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Analisis pasar</strong></div><div class="local-label"><svg class="icon"><use href="#i-monitor"/></svg>Berjalan di perangkat ini</div></header>
+  <main id="main">
+    <section class="page-heading" id="ringkasan" aria-labelledby="page-title">
+      <div><div class="eyebrow">OVERVIEW</div><h1 id="page-title">Ringkasan pasar</h1><p>Data, indikator, dan analisis di satu tempat.</p></div>
+      <div class="heading-actions"><span class="checked" id="checked-at">Belum diperbarui</span><button class="button secondary" id="refresh-button" type="button"><svg class="icon"><use href="#i-refresh"/></svg><span>Muat ulang</span></button></div>
+    </section>
+    <div class="notice error-notice" id="error-notice" role="status" hidden>Backend tidak merespons. Data disembunyikan sampai koneksi pulih.</div>
+    <noscript><div class="notice">Aktifkan JavaScript untuk membaca status backend. Tanpanya, tidak ada data yang ditampilkan.</div></noscript>
+    <section class="status-grid" aria-label="Status aplikasi">
+      <article class="status-card"><div class="card-label">Backend <svg class="icon"><use href="#i-monitor"/></svg></div><div class="status-value"><span class="dot" id="backend-dot"></span><span id="backend-status">Menghubungkan</span></div><p>Server lokal Python</p></article>
+      <article class="status-card"><div class="card-label">Data pasar <svg class="icon"><use href="#i-chart"/></svg></div><div class="status-value"><span class="dot" id="market-dot"></span><span id="market-status">Belum terhubung</span></div><p id="market-source">Belum ada sumber data</p></article>
+      <article class="status-card"><div class="card-label">Claude <svg class="icon"><use href="#i-note"/></svg></div><div class="status-value"><span class="dot"></span><span>Belum terhubung</span></div><p>Model belum dipilih</p></article>
+      <article class="status-card"><div class="card-label">Eksekusi order <svg class="icon"><use href="#i-shield"/></svg></div><div class="status-value muted-value">Nonaktif</div><p>Versi ini hanya membaca data</p></article>
+    </section>
+    <div class="main-grid">
+      <section class="panel market-panel" id="pasar" aria-labelledby="market-heading">
+        <div class="panel-heading"><div><h2 id="market-heading">Harga &amp; indikator</h2><p id="market-caption">Menunggu sumber data pasar.</p></div><span class="subtle-badge" id="timeframe">—</span></div>
+        <div class="price-row"><div><span class="market-name" id="market-name">Belum ada pasar</span><div class="current-price"><span id="last-price">—</span><span id="quote-currency"></span></div></div><span class="feature-badge" id="feature-status">Menunggu data</span></div>
+        <div class="chart-legend"><span><i class="legend-dot candle-legend"></i>Candle</span><span><i class="legend-line ema20-legend"></i>EMA 20</span><span><i class="legend-line ema50-legend"></i>EMA 50</span><span class="chart-limit" id="chart-limit"></span></div>
+        <div class="chart-area" id="chart-area">
+          <div class="chart-empty" id="chart-empty"><div class="empty-icon"><svg class="icon"><use href="#i-candle"/></svg></div><h3 id="chart-empty-title">Belum ada data pasar</h3><p id="chart-empty-text">Grafik muncul setelah sumber data terhubung.<br>Tidak ada harga contoh yang ditampilkan.</p><button class="text-button guide-trigger" type="button">Panduan koneksi <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+          <svg id="market-chart" viewBox="0 0 960 320" role="img" aria-labelledby="chart-title chart-description" hidden><title id="chart-title">Candle dan indikator</title><desc id="chart-description">Grafik dari snapshot lokal tervalidasi. Koordinat visual dibulatkan; nilai lengkap ada di tabel dan tooltip.</desc><g id="chart-drawing"></g></svg>
+        </div>
+        <div class="indicator-grid"><div><span>EMA 20</span><strong id="ema20-value">—</strong><small>Trend jangka pendek</small></div><div><span>EMA 50</span><strong id="ema50-value">—</strong><small>Trend jangka menengah</small></div><div><span>ATR 14</span><strong id="atr14-value">—</strong><small>Rentang pergerakan harga</small></div></div>
+        <div class="panel-footnote"><span class="small-dot"></span><span id="feature-note">Indikator dihitung Python. Belum ada sinyal trading.</span></div>
+      </section>
+      <section class="panel analysis-panel" id="analisis" aria-labelledby="analysis-heading">
+        <div class="panel-heading"><h2 id="analysis-heading">Analisis Claude</h2><span class="subtle-badge">Belum terhubung</span></div>
+        <div class="analysis-body"><div class="analyst-mark" aria-hidden="true">C</div><h3>Belum ada analisis</h3><p>Claude belum terhubung. Hasil analisis akan muncul di sini setelah data dan koneksinya siap.</p><div class="analysis-placeholder"><span class="placeholder-line"></span><span class="placeholder-line shorter"></span><span class="placeholder-line shortest"></span></div></div>
+        <dl class="analysis-details"><div><dt>Sumber indikator</dt><dd>Python</dd></div><div><dt>Model</dt><dd class="muted">Belum dipilih</dd></div><div><dt>Akses order</dt><dd>Tidak ada</dd></div></dl>
+        <div class="analysis-bottom"><button class="button unavailable-button" disabled type="button">Analisis belum tersedia</button><p>Tidak ada panggilan API atau biaya model.</p></div>
+      </section>
+    </div>
+    <div class="lower-grid">
+      <section class="panel candles-panel" aria-labelledby="candles-heading"><div class="panel-heading"><h2 id="candles-heading">Candle terakhir</h2><span class="subtle-text" id="candle-count">Belum ada data</span></div><div class="table-wrap"><table><caption class="sr-only">Enam candle terakhir dari snapshot valid. Waktu dalam UTC.</caption><thead><tr><th scope="col">Waktu UTC</th><th scope="col">Open</th><th scope="col">High</th><th scope="col">Low</th><th scope="col">Close</th><th scope="col">Volume</th></tr></thead><tbody id="candles-body"><tr><td class="table-empty" colspan="6">Candle akan muncul setelah sumber data tersedia.</td></tr></tbody></table></div><div class="table-footer">Hanya candle tertutup dan tervalidasi yang ditampilkan.</div></section>
+      <section class="panel connections-panel" id="koneksi" aria-labelledby="connections-heading"><div class="panel-heading"><h2 id="connections-heading">Koneksi aplikasi</h2><span class="subtle-text">Read-only</span></div><div class="connection-list"><div class="connection-row"><span class="connection-icon"><svg class="icon"><use href="#i-chart"/></svg></span><div><strong>Data pasar</strong><small id="connection-data-note">Provider belum dipilih</small></div><span class="connection-state" id="connection-data-state">Belum terhubung</span></div><div class="connection-row"><span class="connection-icon letter-icon">C</span><div><strong>Claude API</strong><small>Analisis teknikal &amp; fundamental</small></div><span class="connection-state">Belum terhubung</span></div><div class="connection-row"><span class="connection-icon"><svg class="icon"><use href="#i-note"/></svg></span><div><strong>Telegram</strong><small>Sinyal dan persetujuan</small></div><span class="connection-state">Belum terhubung</span></div></div><button class="connection-guide guide-trigger" type="button">Yang perlu disambungkan <svg class="icon"><use href="#i-arrow"/></svg></button></section>
+    </div>
+    <footer class="page-footer"><span>Tradebot <span class="footer-divider">/</span> Kerangka aplikasi lokal</span><span>Tidak terhubung ke akun trading.</span></footer>
+  </main>
+</div>
+<dialog id="connection-guide" aria-labelledby="guide-title"><div class="dialog-heading"><div><div class="eyebrow">KONEKSI</div><h2 id="guide-title">Sambungkan sumbernya dulu</h2></div><button class="icon-button" id="guide-close" type="button" aria-label="Tutup panduan"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="dialog-content"><div class="guide-step"><span>01</span><div><h3>Data pasar</h3><p>Pilih pasar dan provider, lalu pasang adapter data. Feed live belum tersedia pada versi ini.</p></div></div><div class="guide-step"><span>02</span><div><h3>Claude</h3><p>Tentukan model dan batas biaya sebelum menghubungkan API. Aplikasi ini tidak meminta atau menyimpan API key di browser.</p></div></div><div class="guide-step"><span>03</span><div><h3>Snapshot lokal, jika sudah punya</h3><p>Backend dapat membaca file JSON MarketSnapshot yang disediakan saat server dijalankan.</p><code>python -m tradebot.web --config configs/paper.yaml --snapshot C:/data/snapshot.json</code><p class="guide-fineprint">Ganti path dengan file milikmu. Whitelist config tetap berlaku. Data invalid atau basi ditolak; file tidak dianggap feed live.</p></div></div></div><div class="dialog-footer"><svg class="icon"><use href="#i-shield"/></svg>Tidak ada order atau koneksi berbayar yang diaktifkan.</div></dialog>
+</body>
+</html>

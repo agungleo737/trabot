@@ -1,0 +1,11 @@
+# SDD ledger — plan: docs/superpowers/plans/2026-11-27-local-dashboard.md
+
+Spec: docs/superpowers/specs/2026-11-27-local-dashboard-design.md
+User menyetujui shell lokal lewat pesan “yaudah buatin”. Eksekusi native, tetap memakai Python yang ada. Tidak ada commit/worktree karena Git root C:/Users/Agungleo bukan repo proyek.
+Pre-flight Task 1 -> Task 2: DashboardService.state() dan GET /api/state adalah kontrak data UI; nilai Decimal string, data invalid dibuang. Tidak ada konflik.
+Pre-flight Task 2 -> Task 3: assets dikemas bersama package; browser diuji terhadap server aktual, bukan file://.
+Task 1 complete: baseline 230 passed; service collection RED karena modul belum ada -> 23 passed; HTTP collection RED karena modul belum ada -> tes berjalan. Harness absolute-URL awal mengirim Host asing sehingga mendapat 403; diperbaiki agar menguji route dengan Host lokal. Full suite Task 1: 279 passed. Collection RED bukan bukti mutation setiap assertion.
+Task 2 complete: lima route asset nyata awal 503 -> 200 setelah aset dibuat; enam tes geometry/formatting Node lulus. Browser menemukan SVG.hidden bukan properti SVGElement: regresi visibilitas RED -> toggleAttribute GREEN. Kontras teks sekunder 3.44:1 -> perbaikan token warna -> pemeriksaan browser >=4.5:1 GREEN. Empat tampilan (disconnected/snapshot x desktop 1440x1100/mobile 390x844) lulus, tanpa overflow horizontal/uncaught errors. Network diblokir -> angka/chart lama hilang; setelah unblock data pulih.
+Task 3 in progress: full suite 284 passed, Node 6 passed, pip check bersih. Wheel berhasil dibuat dan dipasang ke target scratch non-editable; import berasal dari target, enam route HTTP dan CLI --help/entry point terverifikasi dari cwd luar source. Perbandingan hash 40 file lama: hanya README dan pyproject berubah; source inti tetap sama. Review fresh sedang berjalan. Penolakan file rusak juga diverifikasi di browser: harga/EMA/chart dikosongkan, lalu file fixture dipulihkan.
+Screenshot disimpan di scratch/dashboard-browser-evidence. vision_analyze gagal 403 dari provider; pemeriksaan browser aktual memakai DOM, computed layout, contrast dan interaksi, bukan klaim penilaian visual pixel yang berhasil.
+Tidak ada perubahan domain/config/data/ledger/features; tidak ada order atau request API provider. Graphify belum di-refresh untuk dashboard baru.

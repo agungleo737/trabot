@@ -1,0 +1,18 @@
+# Synthetic offline fixture, not a real venue or approved instrument.
+mode: paper
+live_enabled: false
+allow_short: false
+asset_class: spot
+venue: paper
+leverage: "1"
+symbols:
+  - SIM/USDT
+timeframe: 1h
+risk:
+  policy_version: paper-v1
+  risk_per_trade: "0.0025"
+  max_asset_notional: "0.10"
+  max_total_notional: "0.20"
+  max_positions: 2
+  daily_loss_cap: "0.01"
+  drawdown_limit: "0.05"
