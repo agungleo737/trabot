@@ -1,0 +1,5 @@
+# Index active architecture and code, not generated output or historical execution notes.
+graphify-out/
+trading-bot/docs/superpowers/
+trading-bot/.pytest_cache/
+**/__pycache__/
